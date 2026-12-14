@@ -11,7 +11,7 @@ const VW=1440,VH=900,DSF=1.25,PORT=+(process.env.MM_PORT||8897);
    v5.1.0 — 예제 A · B · C는 적용 기준일 2026-10-30(종전 시행령 §86①)으로 고정
    Ver-6.1(웹 v6.1.4) — s23 무효 입력 결과 지움 · s24 A4 최신성 경고 · s25 예제 D A4(개정 기준 근거) 추가 */
 const FREEZE=`(()=>{const T=new Date(2026,9,30,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();}catch(e){}})()`;
-const HIDE='#toast,#pwa-install-bar,#ios-install-guide,#pwa-update-bar,.toast{display:none!important}#result-col{position:static!important;max-height:none!important;overflow:visible!important}';
+const HIDE='.mm-hdr{position:static!important}#toast,#pwa-install-bar,#ios-install-guide,#pwa-update-bar,.toast{display:none!important}#result-col{position:static!important;max-height:none!important;overflow:visible!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=t=>{const h=[...document.querySelectorAll('.sec-title,.diagram-title')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
 window.__find=sel=>{if(sel.startsWith('card:'))return __card(sel.slice(5));
