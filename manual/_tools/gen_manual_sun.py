@@ -16,6 +16,7 @@ A, Bx, C, Dx = EX['A'], EX['B'], EX['C'], EX['D']
 
 VER = 'Ver-6.1'
 REL = 'v6.1.4'
+TOOL = 'v6.1.12'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = '일조사선_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/Architectural-line/'
@@ -77,7 +78,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">{APP}는 건축물의 <b>정북 방향 이격거리(일조 사선제한)</b>, 공동주택의 <b>채광 높이</b>와 <b>같은 대지 동 간 거리</b>를 건축법 제61조 · 시행령 제86조로 판정하고(정북 이격은 <b>적용 기준일</b>에 따라 종전 · 개정 기준 자동 선택), 대지 위도 · 기준일로 <b>경계선을 넘는 그림자 시간</b>을 참고로 계산해 A4 검토 계산서까지 만듭니다. 근거는 {LAW}입니다.</p>
 {K(T([
- ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({REL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({TOOL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/Architectural-line</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (화면 표기와 같은 판 번호) · {DATE} · 계산서(A4) 그림 2026-12-14 갱신(v6.1.11) · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">{APP} 열기</a>'],
