@@ -60,6 +60,7 @@ EXTRA_CSS = """<style>
   .pair{grid-template-columns:1fr 1fr}.tri{grid-template-columns:repeat(3,1fr)}
   .brk .tbl{break-inside:auto}.brk tr{break-inside:avoid}.brk thead{display:table-header-group}
 }
+@media print{#ch3 .pair .tbl{break-inside:auto}#ch3 .pair tr{break-inside:avoid}#ch3 .pair:has(#fig-s03_card1){grid-template-columns:4fr 6fr}} /* 한 쪽보다 긴 표 · 그림이 제목과 떨어져 빈 쪽이 생기는 것 방지 */
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
 BR = lambda t: '<div class="brk">' + t + '</div>'
