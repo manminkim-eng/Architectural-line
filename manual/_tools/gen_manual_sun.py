@@ -16,7 +16,7 @@ A, Bx, C, Dx = EX['A'], EX['B'], EX['C'], EX['D']
 
 VER = 'Ver-6.1'
 REL = 'v6.1.4'
-TOOL = 'v6.1.12'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
+TOOL = 'v6.1.13'   # 대상 프로그램 판(2026-12-15) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = '일조사선_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/Architectural-line/'
