@@ -15,6 +15,7 @@ const HIDE='.mm-hdr{position:static!important}#toast,#pwa-install-bar,#ios-insta
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=t=>{const h=[...document.querySelectorAll('.sec-title,.diagram-title')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
 window.__find=sel=>{if(sel.startsWith('card:'))return __card(sel.slice(5));
+ if(sel.startsWith('box:')){const es=[...document.querySelectorAll(sel.slice(4))].filter(__vis);if(!es.length)return null;const rs=es.map(e=>e.getBoundingClientRect());const l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),R=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));return {getBoundingClientRect:()=>({left:l,top:t,width:R-l,height:B-t})};}   /* 2026-12-19 MM-FAB 가 단추를 각각 고정 배치해 #fab-group 상자가 0 — 단추들을 합친 상자 */
  if(sel.startsWith('up:')){const [a,b]=sel.slice(3).split('|');const e=[...document.querySelectorAll(a)].find(__vis);return e?e.closest(b):null;}
  if(sel.startsWith('nth:')){const [q,i]=sel.slice(4).split('|');return [...document.querySelectorAll(q)].filter(__vis)[+i]||null;}
  for(const s of sel.split(',')){const e=[...document.querySelectorAll(s)].find(__vis);if(e)return e;}return null;};
@@ -43,7 +44,7 @@ window.__ex=()=>{const d=_lastResult;if(!d)return null;
   sum:[...document.querySelectorAll('.sum-bar .sum-item')].map(e=>e.textContent.trim()),
   rows:d.shadowData.rows.filter(r=>r.inWin).map(r=>[r.time,r.alt,r.az,r.shadow,r.proj,r.inShadow?'그림자':r.sun?'일조':'일몰'])};};`;
 const SHOTS=[
- {id:'s01_overview',pre:"__run('A')",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar','요약 스트립'],['card:① 공사 정보','① 공사 정보 · 용도지역'],['card:② 대지','② 대지 및 건물 정보'],['#verdict-box','종합 판정'],['#metrics-grid','검토 지표 6종'],['#fab-group','초기화 · 이용안내']]},
+ {id:'s01_overview',pre:"__run('A')",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar','요약 스트립'],['card:① 공사 정보','① 공사 정보 · 용도지역'],['card:② 대지','② 대지 및 건물 정보'],['#verdict-box','종합 판정'],['#metrics-grid','검토 지표 6종'],['box:#fab-group > .help-fab','초기화 · 이용안내']]},
  {id:'s02_tabs',clip:'.app-header',m:[['nth:.tab-bar-inner .tb|0','검토 입력·결과'],['nth:.tab-bar-inner .tb|1','A4 계산서'],['.tb-manual','매뉴얼'],['.hdr-right','근거 법령 · 시행일']]},
  {id:'s03_card1',clip:'card:① 공사 정보',m:[['#a4ProjName','① 공사명 · 작성자(A4 표제)'],['#applDate','② 적용 기준일'],['#rule-notice','③ 적용 기준 안내(종전 · 개정)'],['#zone','④ 용도지역'],['#zone-notice','⑤ 적용 안내'],['#bldgType','⑥ 건축물 유형']]},
  {id:'s04_card2',clip:'card:② 대지',m:[['up:#bldgH|.fg','① 건물 높이'],['up:#partH|.fg','② 측정 부분 높이'],['up:#distBound|.fg','③ 경계선까지 거리'],['up:#lightDist|.fg','④ 채광창 이격거리'],['up:#betweenDist|.fg','⑤ 동 간 간격'],['up:#aptZoneType|.fg','⑥ 주택 유형'],['up:#roadW|.fg','⑦ 사이 시설·부지 너비'],['up:#openSpace|.fg','⑧ 사이 시설·부지 종류'],['up:#ex1|.toggle-row','⑨ 적용 제외 특례 3종']]},
